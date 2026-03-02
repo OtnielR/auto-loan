@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoLoan | Simulasi Kredit Mobil Modern</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 text-slate-900">
+
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center gap-2">
+                    <div class="bg-blue-600 p-2 rounded-lg">
+                        <i class="fas fa-car text-white"></i>
+                    </div>
+                    <span class="text-xl font-bold tracking-tight text-slate-800">Auto<span
+                            class="text-blue-600">Loan</span></span>
+                </div>
+
+                <div class="text-sm font-semibold text-slate-500 bg-slate-100 px-4 py-2 rounded-full">
+                    Kelompok 7
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="relative w-full h-[300px] overflow-hidden">
+        <img class="w-full h-full object-cover"
+            src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&q=80&w=1920"
+            alt="Luxury Car">
+        <div class="absolute inset-0 bg-gradient-to-r from-slate-900/80 to-transparent flex items-center px-8 md:px-20">
+            <div class="text-white">
+                <h1 class="text-4xl md:text-5xl font-bold mb-2">Wujudkan Mobil Impian</h1>
+                <p class="text-slate-300 max-w-md">Hitung simulasi cicilan dengan bunga flat 20% secara instan dan
+                    transparan.</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 py-12 grid md:grid-cols-2 gap-8">
+
+        <div class="glass-card rounded-3xl p-8 shadow-sm">
+            <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                <i class="fas fa-calculator text-blue-600"></i> Input Data
+            </h2>
+
+            <form id="loanForm" class="space-y-5">
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-2">Harga Mobil (Rp)</label>
+                    <div class="relative">
+                        <span class="absolute left-3 top-2.5 text-slate-400">Rp</span>
+                        <input type="number" id="harga" required
+                            class="w-full pl-10 pr-4 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition"
+                            placeholder="Contoh: 300000000">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-2">DP (%)</label>
+                        <input type="number" id="dp" required
+                            class="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none transition"
+                            placeholder="Min 10">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-2">Tenor (Tahun)</label>
+                        <select id="tenor"
+                            class="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none transition bg-white">
+                            <option value="1">1 Tahun</option>
+                            <option value="2">2 Tahun</option>
+                            <option value="3">3 Tahun</option>
+                            <option value="4">4 Tahun</option>
+                            <option value="5">5 Tahun</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit"
+                    class="w-full bg-blue-600 text-white font-bold py-3.5 rounded-xl hover:bg-blue-700 transform active:scale-[0.98] transition-all shadow-lg shadow-blue-200">
+                    Hitung Sekarang
+                </button>
+            </form>
+        </div>
+
+        <div id="resultWrapper" class="hidden">
+            <div class="glass-card rounded-3xl p-8 shadow-sm border-l-4 border-l-blue-600 h-full">
+                <h2 class="text-2xl font-bold mb-6 text-slate-800">Ringkasan Kredit</h2>
+
+                <div class="space-y-4">
+                    <div class="flex justify-between items-center py-3 border-b border-slate-100">
+                        <span class="text-slate-500">Harga Mobil</span>
+                        <span class="font-semibold" id="resHarga">-</span>
+                    </div>
+                    <div class="flex justify-between items-center py-3 border-b border-slate-100">
+                        <span class="text-slate-500">Uang Muka (DP)</span>
+                        <span class="font-semibold text-orange-600" id="resDP">-</span>
+                    </div>
+                    <div class="flex justify-between items-center py-3 border-b border-slate-100">
+                        <span class="text-slate-500">Jumlah Pinjaman</span>
+                        <span class="font-semibold" id="resPinjaman">-</span>
+                    </div>
+                    <div class="flex justify-between items-center py-3 border-b border-slate-100">
+                        <span class="text-slate-500">Bunga (Flat)</span>
+                        <span class="font-semibold">20%</span>
+                    </div>
+
+                    <div class="mt-8 bg-blue-50 p-6 rounded-2xl text-center">
+                        <p class="text-sm text-blue-600 font-semibold uppercase tracking-wider mb-1">Angsuran Per Bulan
+                        </p>
+                        <h3 class="text-3xl font-bold text-blue-700" id="resAngsuran">Rp 0</h3>
+                        <p class="text-xs text-blue-400 mt-2" id="resDetailTenor">* Selama 0 bulan</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="placeholder"
+            class="flex flex-col items-center justify-center text-slate-400 border-2 border-dashed border-slate-200 rounded-3xl p-8">
+            <i class="fas fa-receipt text-5xl mb-4 opacity-20"></i>
+            <p>Isi formulir untuk melihat hasil simulasi</p>
+        </div>
+
+    </main>
+
+    <script>
+        const loanForm = document.getElementById('loanForm');
+        const bungaPersen = 20;
+
+        const formatRupiah = (number) => {
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0
+            }).format(number);
+        };
+
+        loanForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const harga = parseFloat(document.getElementById('harga').value);
+            const dpPersen = parseFloat(document.getElementById('dp').value);
+            const tenorTahun = parseInt(document.getElementById('tenor').value);
+
+            const dpNominal = (dpPersen / 100) * harga;
+            const pinjaman = harga - dpNominal;
+            const totalBunga = (bungaPersen / 100) * pinjaman;
+            const totalBayar = pinjaman + totalBunga;
+            const totalBulan = tenorTahun * 12;
+            const angsuran = totalBayar / totalBulan;
+
+            document.getElementById('resHarga').innerText = formatRupiah(harga);
+            document.getElementById('resDP').innerText = `${formatRupiah(dpNominal)} (${dpPersen}%)`;
+            document.getElementById('resPinjaman').innerText = formatRupiah(pinjaman);
+            document.getElementById('resAngsuran').innerText = formatRupiah(Math.round(angsuran));
+            document.getElementById('resDetailTenor').innerText = `* Cicilan tetap selama ${totalBulan} bulan`;
+
+            document.getElementById('placeholder').classList.add('hidden');
+            document.getElementById('resultWrapper').classList.remove('hidden');
+
+            if (window.innerWidth < 768) {
+                document.getElementById('resultWrapper').scrollIntoView({behavior: 'smooth'});
+            }
+        });
+    </script>
+</body>
+
+</html>
